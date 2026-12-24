@@ -1,1 +1,208 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>টেলিকম অনলাইন সার্ভিস</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f4f7;color:#29232b;font-family:Arial,"Noto Sans Bengali",sans-serif}
+header{background:#a90019;color:white;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.brand{font-size:23px;font-weight:bold}
+.tagline{color:#ffe34b;font-size:13px;margin-top:5px}
+.topbtn{background:#fff;color:#a90019;border:0;border-radius:8px;padding:10px 15px;font-weight:bold}
+.layout{display:flex;min-height:calc(100vh - 75px)}
+.sidebar{width:250px;background:white;padding:18px 12px;border-right:1px solid #eee}
+.profile{text-align:center;padding:15px;background:#fff4f5;border-radius:12px;margin-bottom:15px}
+.avatar{width:55px;height:55px;border-radius:50%;background:#a90019;color:white;display:grid;place-items:center;font-size:25px;margin:auto auto 8px}
+.menu{display:block;width:100%;text-align:left;padding:13px 12px;margin:5px 0;border:0;border-radius:8px;background:white;font-size:15px;color:#393039;cursor:pointer}
+.menu:hover,.menu.active{background:#a90019;color:white}
+.support{margin-top:20px;padding:13px;background:#fff4f5;border-radius:10px;color:#a90019}
+main{flex:1;padding:22px;min-width:0}
+h2{margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px;margin:20px 0}
+.card{background:white;border-radius:13px;padding:18px;box-shadow:0 2px 9px #00000008}
+.card strong{display:block;font-size:23px;color:#a90019;margin-top:10px}
+.panel{background:white;border-radius:13px;padding:20px;margin-top:16px;box-shadow:0 2px 9px #00000008}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;margin:7px 0 13px;font-size:15px}
+.primary{background:#ad001b;color:white;border:0;border-radius:8px;padding:12px 20px;font-size:15px;cursor:pointer}
+.secondary{background:#fff0f2;color:#a90019;border:0;border-radius:8px;padding:10px 15px}
+.servicegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.service{padding:18px;background:#fff7f7;border:1px solid #f5d9dd;border-radius:10px;cursor:pointer}
+.service b{display:block;color:#a90019;margin-bottom:7px}
+.hidden{display:none}
+footer{text-align:center;color:#777;padding:20px}
+@media(max-width:700px){
+.layout{display:block}
+.sidebar{width:100%;border-right:0;border-bottom:1px solid #eee}
+main{padding:14px}
+.menu{display:inline-block;width:auto;margin:3px;font-size:13px}
+.support{margin-top:12px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="brand">📱 টেলিকম অনলাইন সার্ভিস</div>
+  <div class="tagline">আপনার সকল অনলাইন সেবা এখন এক জায়গায়</div>
+ </div>
+ <button class="topbtn" onclick="showPage('login')">লগইন</button>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+ <div class="profile">
+  <div class="avatar">👤</div>
+  <b>স্বাগতম</b>
+  <div>আপনার সার্ভিস অ্যাকাউন্ট</div>
+ </div>
+ <button class="menu active" onclick="showPage('home',this)">🏠 ড্যাশবোর্ড</button>
+ <button class="menu" onclick="showPage('nid',this)">🪪 NID সেবা</button>
+ <button class="menu" onclick="showPage('birth',this)">📄 জন্ম নিবন্ধন</button>
+ <button class="menu" onclick="showPage('check',this)">🔍 অনলাইন যাচাই</button>
+ <button class="menu" onclick="showPage('application',this)">📝 অনলাইন আবেদন</button>
+ <button class="menu" onclick="showPage('recharge',this)">💳 ব্যালেন্স রিচার্জ</button>
+ <button class="menu" onclick="showPage('history',this)">📋 কাজের ইতিহাস</button>
+ <button class="menu" onclick="showPage('account',this)">👤 আমার অ্যাকাউন্ট</button>
+ <div class="support">
+  <b>☎ কাস্টমার সাপোর্ট</b>
+  <p>সাহায্যের জন্য যোগাযোগ করুন</p>
+  <a href="https://wa.me/" style="color:#a90019">WhatsApp সাপোর্ট</a>
+ </div>
+</aside>
+
+<main>
+<section id="home">
+ <h2>ড্যাশবোর্ড</h2>
+ <p>টেলিকম অনলাইন সার্ভিসে আপনাকে স্বাগতম।</p>
+ <div class="cards">
+  <div class="card">মোট ব্যালেন্স<strong>৳ ০.০০</strong></div>
+  <div class="card">মোট আবেদন<strong>০</strong></div>
+  <div class="card">চলমান কাজ<strong>০</strong></div>
+  <div class="card">সম্পন্ন কাজ<strong>০</strong></div>
+ </div>
+ <div class="panel">
+  <h3>সকল সার্ভিস</h3>
+  <div class="servicegrid">
+   <div class="service" onclick="showPage('nid')"><b>🪪 NID সেবা</b>জাতীয় পরিচয়পত্র সংক্রান্ত সেবা</div>
+   <div class="service" onclick="showPage('birth')"><b>📄 জন্ম নিবন্ধন</b>জন্ম নিবন্ধন সংক্রান্ত সেবা</div>
+   <div class="service" onclick="showPage('check')"><b>🔍 অনলাইন যাচাই</b>বিভিন্ন তথ্য যাচাই</div>
+   <div class="service" onclick="showPage('application')"><b>📝 অনলাইন আবেদন</b>বিভিন্ন আবেদন সংক্রান্ত সেবা</div>
+  </div>
+ </div>
+</section>
+
+<section id="nid" class="hidden">
+ <h2>NID সেবা</h2>
+ <div class="panel">
+  <label>আপনার নাম</label><input placeholder="সম্পূর্ণ নাম">
+  <label>জাতীয় পরিচয়পত্র নম্বর</label><input placeholder="NID নম্বর">
+  <label>মোবাইল নম্বর</label><input placeholder="মোবাইল নম্বর">
+  <label>কী সেবা প্রয়োজন?</label>
+  <select><option>NID PDF</option><option>NID সংশোধন</option><option>অন্যান্য</option></select>
+  <label>অতিরিক্ত তথ্য</label><textarea placeholder="বিস্তারিত লিখুন"></textarea>
+  <button class="primary" onclick="alert('এটি ডেমো ফর্ম। আবেদন জমা দেওয়ার সার্ভার এখনো যুক্ত হয়নি।')">আবেদন করুন</button>
+ </div>
+</section>
+
+<section id="birth" class="hidden">
+ <h2>জন্ম নিবন্ধন সেবা</h2>
+ <div class="panel">
+  <label>নাম</label><input placeholder="নাম লিখুন">
+  <label>জন্ম নিবন্ধন নম্বর</label><input placeholder="নিবন্ধন নম্বর">
+  <label>মোবাইল নম্বর</label><input placeholder="মোবাইল নম্বর">
+  <label>সেবার ধরন</label>
+  <select><option>জন্ম নিবন্ধন PDF</option><option>তথ্য সংশোধন</option><option>নতুন আবেদন</option></select>
+  <button class="primary" onclick="alert('এটি ডেমো ফর্ম। সার্ভার সংযোগ এখনো করা হয়নি।')">আবেদন করুন</button>
+ </div>
+</section>
+
+<section id="check" class="hidden">
+ <h2>অনলাইন যাচাই</h2>
+ <div class="panel">
+  <p>আপনার প্রয়োজনীয় যাচাই সেবা নির্বাচন করুন।</p>
+  <select><option>NID যাচাই</option><option>জন্ম নিবন্ধন যাচাই</option><option>অন্যান্য যাচাই</option></select>
+  <input placeholder="প্রয়োজনীয় নম্বর লিখুন">
+  <button class="primary" onclick="alert('যাচাই সিস্টেম এখনো সংযুক্ত নয়।')">যাচাই করুন</button>
+ </div>
+</section>
+
+<section id="application" class="hidden">
+ <h2>অনলাইন আবেদন</h2>
+ <div class="panel">
+  <label>আবেদনের ধরন</label>
+  <select><option>চাকরির আবেদন</option><option>ভর্তি আবেদন</option><option>পাসপোর্ট আবেদন</option><option>অন্যান্য</option></select>
+  <label>নাম</label><input placeholder="আপনার নাম">
+  <label>মোবাইল</label><input placeholder="মোবাইল নম্বর">
+  <label>বিস্তারিত</label><textarea placeholder="আবেদনের তথ্য"></textarea>
+  <button class="primary" onclick="alert('এটি ডেমো ফর্ম। সার্ভার সংযোগ এখনো হয়নি।')">জমা দিন</button>
+ </div>
+</section>
+
+<section id="recharge" class="hidden">
+ <h2>ব্যালেন্স রিচার্জ</h2>
+ <div class="panel">
+  <label>রিচার্জের পরিমাণ</label><input type="number" placeholder="টাকার পরিমাণ">
+  <label>পেমেন্ট মাধ্যম</label>
+  <select><option>bKash</option><option>Nagad</option><option>Rocket</option></select>
+  <label>Transaction ID</label><input placeholder="ট্রানজেকশন আইডি">
+  <button class="primary" onclick="alert('রিচার্জ যাচাইয়ের জন্য অ্যাডমিন সার্ভার প্রয়োজন।')">রিচার্জ অনুরোধ</button>
+ </div>
+</section>
+
+<section id="history" class="hidden">
+ <h2>কাজের ইতিহাস</h2>
+ <div class="panel">এখনো কোনো কাজের তথ্য নেই।</div>
+</section>
+
+<section id="account" class="hidden">
+ <h2>আমার অ্যাকাউন্ট</h2>
+ <div class="panel">
+  <label>নাম</label><input placeholder="আপনার নাম">
+  <label>ঠিকানা</label><input placeholder="আপনার ঠিকানা">
+  <label>WhatsApp নম্বর</label><input placeholder="মোবাইল নম্বর">
+  <label>ইমেইল</label><input type="email" placeholder="আপনার ইমেইল">
+  <button class="primary" onclick="alert('প্রোফাইল সংরক্ষণের সার্ভার এখনো যুক্ত হয়নি।')">সংরক্ষণ করুন</button>
+ </div>
+</section>
+
+<section id="login" class="hidden">
+ <h2>গ্রাহক লগইন</h2>
+ <div class="panel">
+  <label>ইমেইল</label><input type="email" placeholder="আপনার ইমেইল">
+  <label>পাসওয়ার্ড</label><input type="password" placeholder="পাসওয়ার্ড">
+  <button class="primary" onclick="alert('লগইন চালু করতে Auth ও Database সংযোগ প্রয়োজন।')">লগইন</button>
+  <p>নতুন গ্রাহক? <button class="secondary" onclick="showPage('register')">রেজিস্ট্রেশন</button></p>
+ </div>
+</section>
+
+<section id="register" class="hidden">
+ <h2>নতুন গ্রাহক রেজিস্ট্রেশন</h2>
+ <div class="panel">
+  <label>আপনার নাম</label><input placeholder="সম্পূর্ণ নাম">
+  <label>ঠিকানা</label><input placeholder="ঠিকানা">
+  <label>WhatsApp নম্বর</label><input placeholder="মোবাইল নম্বর">
+  <label>ইমেইল</label><input type="email" placeholder="ইমেইল">
+  <label>পাসওয়ার্ড</label><input type="password" placeholder="পাসওয়ার্ড">
+  <button class="primary" onclick="alert('রেজিস্ট্রেশন চালু করতে সার্ভার সংযোগ প্রয়োজন।')">রেজিস্ট্রেশন করুন</button>
+ </div>
+</section>
+</main>
+</div>
+<footer>© ২০২৬ টেলিকম অনলাইন সার্ভিস | সর্বস্বত্ব সংরক্ষিত</footer>
+
+<script>
+function showPage(id,btn){
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+ const page=document.getElementById(id);
+ if(page) page.classList.remove('hidden');
+ document.querySelectorAll('.menu').forEach(m=>m.classList.remove('active'));
+ if(btn) btn.classList.add('active');
+ window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
+
