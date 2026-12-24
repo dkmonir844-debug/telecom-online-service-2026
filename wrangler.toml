@@ -1,0 +1,9 @@
+
+{
+  "$schema": "https://developers.cloudflare.com/workers/wrangler/config-schema.json",
+  "name": "telecom-online-service-2026",
+  "compatibility_date": "2026-12-24",
+  "assets": {
+    "directory": "."
+  }
+}
